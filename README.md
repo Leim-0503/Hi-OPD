@@ -1,0 +1,164 @@
+<div align="center">
+
+<h1>Hi-OPD: Hierarchy-Aware Open-Prompt Detection for Remote Sensing Images</h1>
+
+<p>
+  <a href="https://aaai.org/"><img src="https://img.shields.io/badge/AAAI-2027-4b44ce.svg" alt="AAAI 2027"></a>
+  <a href="#-release-roadmap"><img src="https://img.shields.io/badge/arXiv-Coming%20Soon-b31b1b.svg" alt="arXiv"></a>
+  <a href="#-release-roadmap"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20Weights-Coming%20Soon-yellow.svg" alt="Weights"></a>
+  <a href="#-rs153-hieropd-benchmark"><img src="https://img.shields.io/badge/Benchmark-RS153--HierOPD-green.svg" alt="Benchmark"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License"></a>
+</p>
+
+<p>
+  <strong>Jinlong Hu</strong><sup>1</sup>,
+  <strong>Yi Zhang</strong><sup>2</sup>,
+  <strong>Zhiqi Xia</strong><sup>1</sup>,
+  <strong>Yikang Zhou</strong><sup>1</sup>,
+  <strong>Shunping Ji</strong><sup>1*</sup>
+</p>
+
+<p>
+  <sup>1</sup>Wuhan University &nbsp;&nbsp;
+  <sup>2</sup>Institute of Seismology, China Earthquake Administration<br>
+  <sup>*</sup>Corresponding author: <a href="mailto:jishunping@whu.edu.cn">jishunping@whu.edu.cn</a>
+</p>
+
+</div>
+
+---
+
+## 🔥 News
+- **[2026.12]** 🎉 **Hi-OPD** has been accepted to **AAAI 2027** (Main Technical Track)!
+- **[2026.12]** 📄 Camera-ready paper and arXiv preprint are ready. Code, **RS153-HierOPD** metadata/scripts, and pretrained checkpoints will be released soon!
+
+---
+
+## 💡 Motivation & Overview
+
+In remote sensing open-prompt detection, aggregating multi-source datasets with inconsistent label granularity and missing annotations leads to **cross-level detection failures**: objects localized under fine-grained atomic prompts (e.g., *car*, *van*, *small-vehicle*) can be completely missed under their coarser ancestor prompt (e.g., *vehicle*).
+
+<div align="center">
+  <img src="assets/fig_trackb_qualitative.png" width="98%" alt="Track-B Qualitative Comparison">
+  <p><em>Direct parent-query comparison on DOTA-v2.0 (prompt: <b>vehicle</b>) and FAIR1M (prompt: <b>vehicles</b>) without child-prompt expansion. Hi-OPD recalls 24/26 and 37/47 instances, whereas LAE-DINO misses all targets (0/26, 0/47) and OpenRSD recalls only 6/26 and 19/47.</em></p>
+</div>
+
+To address this issue, we introduce:
+1. **RS153-HierOPD**: A unified remote sensing benchmark integrating **12 heterogeneous sources** (175,644 training images, 3.48M boxes) into **153 atomic categories** with explicit parent/grandparent hierarchy, alias links, and per-source risk sets, jointly evaluated with **AP** and **Conditional Ancestor Recall (CAR50)**.
+2. **Hi-OPD**: A hierarchy-aware open-prompt detector combining **hierarchy-safe negative sampling** (with per-source risk exclusion), **path multi-positive supervision (PathMP)**, and **one-way upward consistency** to enable direct coarse-to-fine retrieval without degrading atomic detection.
+3. **ConvVPE**: A lightweight detector-native visual prompt encoder that maps K-shot support boxes from multi-scale detector features into the shared text-prompt space **without requiring an external visual encoder**.
+
+<div align="center">
+  <img src="assets/fig_overview.png" width="98%" alt="Hi-OPD Overview">
+  <p><em>Overview of the Hi-OPD framework and frozen-body ConvVPE visual prompt branch.</em></p>
+</div>
+
+---
+
+## 📊 Main Results
+
+<div align="center">
+  <img src="assets/fig_speed_positioning.png" width="60%" alt="Accuracy-Efficiency-Size Trade-off">
+  <p><em>Accuracy–efficiency–size trade-off on DIOR/DOTA-v2.0 (RTX 3090, FP32, batch size 1).</em></p>
+</div>
+
+### Track A (Atomic), Track B (Hierarchy), and Efficiency
+
+| Method | Prompt | DIOR AP50 | DOTA mAP | DOTA AP50 | Parent AP50 (Common / All) | Grandparent AP50 | CAR50 (Common / GP) | FPS | Params (M) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| WeDetect-tiny (zero-shot) | text | 6.2 | 2.3 | 4.9 | 9.3 / 11.5 | 13.0 | 40.1 / 26.7 | 37.1 | 38.1 |
+| WeDetect-tiny (per-source ft) | text | 76.5 | 42.6 | 65.6 | 50.5 / 50.2 | 30.5 | 62.4 / 2.0 | 37.1 | 38.1 |
+| YOLO-World-L | text | 73.2 | -- | 58.0 | 35.5 / 36.5 | 22.5 | 41.4 / 1.6 | **48.5** | 110.3 |
+| Grounding DINO-T | text | 78.7 | -- | 71.8 | 35.6 / 38.3 | 53.2 | 88.8 / 97.4 | 9.7 | 173.0 |
+| OpenRSD | text | 76.7 | -- | 71.8 | 57.0 / 50.5 | 60.8 | 98.0 / 99.6 | 29.6 | 67.2 |
+| LAE-DINO | text | **85.5** | 46.8 | -- | 33.6 / 27.5 | 20.9 | 75.3 / 7.1 | 7.9 | 181.6 |
+| **Hi-OPD (text)** | hier. text | 79.7 | **48.2** | **72.3** | **81.1 / 76.0** | **71.4** | **99.7 / 99.9** | 37.9 | **38.1** |
+| **Hi-OPD (visual, M=5)** | visual 5-shot | 75.2 | 46.1 | 69.5 | 61.9 / 59.7 | 57.2 | 97.9 / 99.0 | 36.4 | 41.5 |
+
+### Cumulative Hierarchy-Component Ablation
+
+| Setting | DOTA Atomic (mAP / AP50) | DOTA Parent (mAP / AP50) | FAIR1M Grandparent (mAP / AP50) |
+| :--- | :---: | :---: | :---: |
+| C0 Flat | 47.6 / 71.4 | 3.8 / 7.2 | 15.1 / 31.6 |
+| C1 + Safe negatives | 47.6 / 71.6 | 17.3 / 35.7 | 16.8 / 34.9 |
+| C2 + PathMP | 47.6 / 71.4 | **33.1** / 71.3 | 38.6 / 66.6 |
+| C3 + Upward consistency | **48.2 / 72.3** | **33.1 / 71.5** | **45.1 / 71.4** |
+
+### Track C (Zero-Target-Data Cross-Dataset Transfer, AP50)
+
+| Dataset | Hi-OPD (text) | Hi-OPD (visual) | LAE-DINO | OpenRSD |
+| :--- | :---: | :---: | :---: | :---: |
+| HRRSD | **44.2** | 42.9 | 43.9 | -- |
+| RSOD | 63.4 | **64.7** | -- | -- |
+| UCAS-AOD | 69.3 | 72.8 | **83.3** | -- |
+| VEDAI | **75.9** | 75.1 | 62.0 | 69.7 |
+| **3-Source Macro** | 63.1 | **63.6** | 63.1 | -- |
+
+---
+
+## 📦 RS153-HierOPD Benchmark
+
+<div align="center">
+  <img src="assets/fig_tasks.png" width="95%" alt="RS153-HierOPD Evaluation Tasks">
+  <p><em>Three open-prompt evaluation tasks in RS153-HierOPD: Track A (atomic), Track B (direct hierarchy queries), and Track C (zero-target-data transfer).</em></p>
+</div>
+
+| Statistic | Count |
+| :--- | ---: |
+| Atomic / hierarchy-enabled atomic classes | 153 / 108 |
+| Parent / grandparent nodes | 11 / 2 |
+| Direct / grandparent relations | 108 / 70 |
+| Alias groups / protected links | 3 / 11 |
+| Training records / boxes (12 sources) | 175,644 / 3,477,064 |
+| Validation records / boxes | 56,695 / 1,297,548 |
+| Track-B relations (common / standalone GP) | 36 / 9 |
+| Track-B GT instances (common / standalone GP) | 782,132 / 290,906 |
+
+> **Data Licensing Note:** We release the benchmark taxonomy, source-label mappings, per-source `Risk(s)` sets, split provenance, and deterministic standardized-COCO merge/validation scripts. Raw source images are **not** redistributed and should be obtained from their respective official public sources under their original licenses.
+
+---
+
+## 🗓️ Release Roadmap
+
+- [x] Paper & arXiv preprint
+- [ ] Training and evaluation codebase (`Hi-OPD` text path & `ConvVPE` visual branch)
+- [ ] `RS153-HierOPD` taxonomy, 246 source-label mappings, Risk sets, and COCO merge/validation scripts
+- [ ] Pretrained checkpoints (Stage-1 text, Stage-2 hierarchy-aware text, ConvVPE visual)
+
+---
+
+## 🚀 Getting Started *(Coming Soon)*
+
+```bash
+# 1. Clone the repository
+git clone https://github.com/Leim-0503/Hi-OPD.git
+cd Hi-OPD
+
+# 2. Environment setup (PyTorch 2.5.1, CUDA 12.4, MMDetection 3.3.0)
+conda create -n hiopd python=3.10 -y
+conda activate hiopd
+pip install -r requirements.txt
+```
+
+Training, evaluation (Track A / Track B / Track C / CAR50), and dataset-merging instructions will be updated upon code release.
+
+---
+
+## 📝 Citation
+
+If you find **Hi-OPD** or **RS153-HierOPD** useful in your research, please consider citing our paper:
+
+```bibtex
+@inproceedings{hu2027hiopd,
+  title     = {Hi-OPD: Hierarchy-Aware Open-Prompt Detection for Remote Sensing Images},
+  author    = {Hu, Jinlong and Zhang, Yi and Xia, Zhiqi and Zhou, Yikang and Ji, Shunping},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence (AAAI)},
+  year      = {2027}
+}
+```
+
+---
+
+## 🙏 Acknowledgements
+
+This project builds upon [WeDetect](https://github.com/Tencent/WeDetect) and [MMDetection](https://github.com/open-mmlab/mmdetection). We also thank the authors of OpenRSD, [LAE-DINO](https://github.com/jaychempan/LAE-DINO), and the remote sensing benchmarks (DIOR, DOTA-v2.0, FAIR1M, SODA-A, HRSC2016, ShipRSImageNet, SIMD, WHU Buildings, GLH Bridge, LEVIR, NWPU-VHR-10, xView, HRRSD, RSOD, UCAS-AOD, VEDAI) for making their datasets and tools publicly available.

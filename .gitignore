@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+
+# Training & Data artifacts
+work_dirs/
+checkpoints/
+weights/
+data/
+outputs/
+*.pth
+*.pt
+*.ckpt
+*.onnx
+
+# Logs & Notebooks
+*.log
+wandb/
+swanlab/
+.ipynb_checkpoints/
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
