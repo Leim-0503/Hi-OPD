@@ -94,6 +94,13 @@ To address this issue, we introduce:
 | VEDAI | **75.9** | 75.1 | 62.0 | 69.7 |
 | **3-Source Macro** | 63.1 | **63.6** | 63.1 | -- |
 
+### Qualitative Comparison on Track A (Atomic Detection)
+
+<div align="center">
+  <img src="assets/fig_tracka_qualitative.png" width="98%" alt="Track-A Atomic Detection Qualitative Comparison">
+  <p><em>Track-A atomic-category detection on DIOR and DOTA-v2.0 (green: detections, red: missed ground-truth objects). Hi-OPD recalls 26/26 (1 FP) on DIOR and 35/37 (4 FP) on DOTA-v2.0, outperforming OpenRSD (19/26, 34/37) and LAE-DINO (24/26, 32/37).</em></p>
+</div>
+
 ---
 
 ## 📦 RS153-HierOPD Benchmark
