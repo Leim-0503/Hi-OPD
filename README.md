@@ -4,7 +4,7 @@
 
 <p>
   <a href="https://aaai.org/"><img src="https://img.shields.io/badge/AAAI-2027-4b44ce.svg" alt="AAAI 2027"></a>
-  <a href="#-release-roadmap"><img src="https://img.shields.io/badge/arXiv-Coming%20Soon-b31b1b.svg" alt="arXiv"></a>
+  <a href="https://arxiv.org/abs/2609.25584"><img src="https://img.shields.io/badge/arXiv-2609.25584-b31b1b.svg" alt="arXiv"></a>
   <a href="#-release-roadmap"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20Weights-Coming%20Soon-yellow.svg" alt="Weights"></a>
   <a href="#-rs153-hieropd-benchmark"><img src="https://img.shields.io/badge/Benchmark-RS153--HierOPD-green.svg" alt="Benchmark"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License"></a>
@@ -30,7 +30,7 @@
 
 ## 🔥 News
 - **[2026.12]** 🎉 **Hi-OPD** has been accepted to **AAAI 2027** (Main Technical Track)!
-- **[2026.12]** 📄 Camera-ready paper and arXiv preprint are ready. Code, **RS153-HierOPD** metadata/scripts, and pretrained checkpoints will be released soon!
+- **[2026.12]** 📄 Camera-ready paper and [arXiv preprint](https://arxiv.org/abs/2609.25584) ([PDF](https://arxiv.org/pdf/2609.25584)) are now available! Code, **RS153-HierOPD** metadata/scripts, and pretrained checkpoints will be released soon.
 
 ---
 
@@ -127,7 +127,7 @@ To address this issue, we introduce:
 
 ## 🗓️ Release Roadmap
 
-- [x] Paper & arXiv preprint
+- [x] Paper & [arXiv preprint (2609.25584)](https://arxiv.org/abs/2609.25584)
 - [ ] Training and evaluation codebase (`Hi-OPD` text path & `ConvVPE` visual branch)
 - [ ] `RS153-HierOPD` taxonomy, 246 source-label mappings, Risk sets, and COCO merge/validation scripts
 - [ ] Pretrained checkpoints (Stage-1 text, Stage-2 hierarchy-aware text, ConvVPE visual)
@@ -160,7 +160,8 @@ If you find **Hi-OPD** or **RS153-HierOPD** useful in your research, please cons
   title     = {Hi-OPD: Hierarchy-Aware Open-Prompt Detection for Remote Sensing Images},
   author    = {Hu, Jinlong and Zhang, Yi and Xia, Zhiqi and Zhou, Yikang and Ji, Shunping},
   booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence (AAAI)},
-  year      = {2027}
+  year      = {2027},
+  url       = {https://arxiv.org/abs/2609.25584}
 }
 ```
 
