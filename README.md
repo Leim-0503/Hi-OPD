@@ -5,7 +5,7 @@
 <p>
   <a href="https://aaai.org/"><img src="https://img.shields.io/badge/AAAI-2027-4b44ce.svg" alt="AAAI 2027"></a>
   <a href="https://arxiv.org/abs/2609.25584"><img src="https://img.shields.io/badge/arXiv-2609.25584-b31b1b.svg" alt="arXiv"></a>
-  <a href="#-release-roadmap"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20Weights-Coming%20Soon-yellow.svg" alt="Weights"></a>
+  <a href="https://pan.baidu.com/s/1Ctgts8f0Zwo9rR6Wydv5Lg?pwd=hi27"><img src="https://img.shields.io/badge/Weights-Text%20%26%20Visual-blue.svg" alt="Weights"></a>
   <a href="https://pan.baidu.com/s/16S8VPlTJSwRB8oaI5L6YNA?pwd=rs53"><img src="https://img.shields.io/badge/Benchmark-RS153--HierOPD-green.svg" alt="Download RS153-HierOPD from Baidu Netdisk"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License"></a>
 </p>
@@ -30,8 +30,9 @@
 
 ## 🔥 News
 - **[2026.12]** 🎉 **Hi-OPD** has been accepted to **AAAI 2027** (Main Technical Track)!
+- **[2026.12.18]** [Text and visual checkpoints](#model-checkpoints) for the main results are available with the class embeddings and visual support features.
 - **[2026.12.18]** [Download RS153-HierOPD](https://pan.baidu.com/s/16S8VPlTJSwRB8oaI5L6YNA?pwd=rs53) (Baidu Netdisk, code `rs53`). The release includes the images and annotations used for the main results, the four Track C datasets, benchmark metadata, and preparation scripts. [Download instructions](#dataset-download)
-- **[2026.12]** 📄 Camera-ready paper and [arXiv preprint](https://arxiv.org/abs/2609.25584) ([PDF](https://arxiv.org/pdf/2609.25584)) are now available! Training and evaluation code and pretrained checkpoints will be released soon.
+- **[2026.12]** 📄 Camera-ready paper and [arXiv preprint](https://arxiv.org/abs/2609.25584) ([PDF](https://arxiv.org/pdf/2609.25584)) are now available! Training and evaluation code will be released soon.
 
 ---
 
@@ -104,6 +105,19 @@ To address this issue, we introduce:
 
 ---
 
+## Model checkpoints
+
+**[Download from Baidu Netdisk / 百度网盘](https://pan.baidu.com/s/1Ctgts8f0Zwo9rR6Wydv5Lg?pwd=hi27)** · Extraction code / 提取码 **`hi27`**
+
+| Main result | Checkpoint | Companion file |
+| --- | --- | --- |
+| Hi-OPD text (Stage 2) | `epoch_15.pth` | Class embeddings · `rs153_global_alltracks_wedetect_tiny.pth` |
+| Hi-OPD visual (ConvVPE) | `epoch_8.pth` | Visual support features · `support_feats_selected.pth` |
+
+The dataset and evaluation protocols have a [separate download](#dataset-download).
+
+---
+
 ## 📦 RS153-HierOPD Benchmark
 
 <div align="center">
@@ -154,7 +168,8 @@ Download `dataset_protocol/` and `hierarchy/` from the same link for the benchma
 - [x] Paper & [arXiv preprint (2609.25584)](https://arxiv.org/abs/2609.25584)
 - [ ] Training and evaluation codebase (`Hi-OPD` text path & `ConvVPE` visual branch)
 - [x] [RS153-HierOPD images and annotations](#dataset-download), taxonomy, 246 source-label mappings, Risk sets, and COCO merge/validation scripts
-- [ ] Pretrained checkpoints (Stage-1 text, Stage-2 hierarchy-aware text, ConvVPE visual)
+- [x] [Main checkpoints](#model-checkpoints) (Stage-2 text and ConvVPE visual)
+- [ ] Stage-1 text checkpoint
 
 ---
 
