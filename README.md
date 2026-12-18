@@ -6,7 +6,7 @@
   <a href="https://aaai.org/"><img src="https://img.shields.io/badge/AAAI-2027-4b44ce.svg" alt="AAAI 2027"></a>
   <a href="https://arxiv.org/abs/2609.25584"><img src="https://img.shields.io/badge/arXiv-2609.25584-b31b1b.svg" alt="arXiv"></a>
   <a href="#-release-roadmap"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20Weights-Coming%20Soon-yellow.svg" alt="Weights"></a>
-  <a href="#-rs153-hieropd-benchmark"><img src="https://img.shields.io/badge/Benchmark-RS153--HierOPD-green.svg" alt="Benchmark"></a>
+  <a href="https://pan.baidu.com/s/16S8VPlTJSwRB8oaI5L6YNA?pwd=rs53"><img src="https://img.shields.io/badge/Benchmark-RS153--HierOPD-green.svg" alt="Download RS153-HierOPD from Baidu Netdisk"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License"></a>
 </p>
 
@@ -30,7 +30,8 @@
 
 ## 🔥 News
 - **[2026.12]** 🎉 **Hi-OPD** has been accepted to **AAAI 2027** (Main Technical Track)!
-- **[2026.12]** 📄 Camera-ready paper and [arXiv preprint](https://arxiv.org/abs/2609.25584) ([PDF](https://arxiv.org/pdf/2609.25584)) are now available! Code, **RS153-HierOPD** metadata/scripts, and pretrained checkpoints will be released soon.
+- **[2026.12.18]** [Download RS153-HierOPD](https://pan.baidu.com/s/16S8VPlTJSwRB8oaI5L6YNA?pwd=rs53) (Baidu Netdisk, code `rs53`). The release includes the images and annotations used for the main results, benchmark metadata, and preparation scripts. [Download instructions](#dataset-download)
+- **[2026.12]** 📄 Camera-ready paper and [arXiv preprint](https://arxiv.org/abs/2609.25584) ([PDF](https://arxiv.org/pdf/2609.25584)) are now available! Training and evaluation code and pretrained checkpoints will be released soon.
 
 ---
 
@@ -121,7 +122,30 @@ To address this issue, we introduce:
 | Track-B relations (common / standalone GP) | 36 / 9 |
 | Track-B GT instances (common / standalone GP) | 782,132 / 290,906 |
 
-> **Data Licensing Note:** We release the benchmark taxonomy, source-label mappings, per-source `Risk(s)` sets, split provenance, and deterministic standardized-COCO merge/validation scripts. Raw source images are **not** redistributed and should be obtained from their respective official public sources under their original licenses.
+### Dataset download
+
+**[Baidu Netdisk / 百度网盘](https://pan.baidu.com/s/16S8VPlTJSwRB8oaI5L6YNA?pwd=rs53)** · Extraction code / 提取码 **`rs53`** · 8 archive parts (140.2 GiB total)
+
+For the main results, use the original annotations (`clean_20260529`). Download all eight parts (`part-00` through `part-07`) and the three text files in the shared folder. Keep their filenames unchanged. Follow `README_RESTORE.txt` or run the following from that folder on Linux with Zstandard installed:
+
+```bash
+sha256sum -c SHA256SUMS.txt &&
+  cat RS153-HierOPD_headline_clean_original_annotations_20260718.tar.zst.part-0[0-7] | zstd -dc | tar -xf -
+```
+
+Download these two folders separately from the same link:
+
+| Folder | Contents |
+| --- | --- |
+| `dataset_protocol/metadata/` | 153 classes, hierarchy edges, aliases, per-source risk sets, and label mappings for all 12 sources |
+| `dataset_protocol/splits/` | Train, validation, and test lists, tile provenance, and Track C support-bank definitions |
+| `dataset_protocol/evaluation/` | Track A categories, Track B relations, Track C protocol, and metric definitions |
+| `dataset_protocol/scripts/` | Dataset preparation, merging, and validation scripts |
+| `hierarchy/` | Hierarchy, alias conflicts, hard negatives, and source metadata used in training |
+
+**Track C** uses four separate held-out datasets (HRRSD, RSOD, UCAS-AOD, and VEDAI). The download includes the protocol and support-bank definitions only for this track. Obtain the four datasets from their respective providers.
+
+**Data licenses.** The source datasets retain their original licenses. See `dataset_protocol/licenses/source_licenses.csv` and check each provider’s terms before reuse.
 
 ---
 
@@ -129,12 +153,12 @@ To address this issue, we introduce:
 
 - [x] Paper & [arXiv preprint (2609.25584)](https://arxiv.org/abs/2609.25584)
 - [ ] Training and evaluation codebase (`Hi-OPD` text path & `ConvVPE` visual branch)
-- [ ] `RS153-HierOPD` taxonomy, 246 source-label mappings, Risk sets, and COCO merge/validation scripts
+- [x] [RS153-HierOPD images and annotations](#dataset-download), taxonomy, 246 source-label mappings, Risk sets, and COCO merge/validation scripts
 - [ ] Pretrained checkpoints (Stage-1 text, Stage-2 hierarchy-aware text, ConvVPE visual)
 
 ---
 
-## 🚀 Getting Started *(Coming Soon)*
+## 🚀 Training and Evaluation Setup *(Coming Soon)*
 
 ```bash
 # 1. Clone the repository
@@ -147,7 +171,7 @@ conda activate hiopd
 pip install -r requirements.txt
 ```
 
-Training, evaluation (Track A / Track B / Track C / CAR50), and dataset-merging instructions will be updated upon code release.
+Training and evaluation instructions (Track A / Track B / Track C / CAR50) will be updated upon code release.
 
 ---
 
