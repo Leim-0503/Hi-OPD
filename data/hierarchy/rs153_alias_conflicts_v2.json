@@ -1,0 +1,58 @@
+{
+  "version": "v2",
+  "description": "Hand-curated alias / hyponymy-hole conflicts that the pure hyponymy hierarchy (yolo_merged_class_hierarchy_v2.json) cannot capture. The hierarchy only blocks ancestor<->descendant pairs; siblings are kept as legitimate negatives. But some siblings are de-facto aliases across protocols (different sources name the same physical object differently) - using them as negatives would force the model to discriminate synonyms, which is harmful. These rules block such alias pairs from ALL negative buckets (hard, source, global).",
+  "scope": {
+    "hard_pool": true,
+    "source_pool": true,
+    "global_pool": true
+  },
+  "symmetric": true,
+  "activation_policy": {
+    "default": "active",
+    "hard_rule_auto_exempt": "If the current image's source labels BOTH endpoints of an alias pair in its class_list, the source's labelling protocol already guarantees those two classes are mutually exclusive instances at that source. The alias rule MUST therefore be disabled for that source at runtime. This is a HARD rule enforced by the transform regardless of exclude_sources.",
+    "exclude_sources_field": "Per-rule exclude_sources is a HUMAN-READABLE annotation listing the sources today audit detected as needing exemption. It is a redundant safety net for review, NOT the sole determinant. The transform must still compute the auto-exempt set from source class_list every time, so newly added sources are protected automatically.",
+    "evaluation_order": "blocked = pair_in_alias && !source_labels_both(pair, source) && !(source in pair.exclude_sources)"
+  },
+  "rules": [
+    {
+      "class": "car",
+      "blocks": [
+        "small car",
+        "passenger car",
+        "passenger vehicle",
+        "small vehicle"
+      ],
+      "exclude_sources": [],
+      "reason": "DOTA/HRSC/SIMD use 'car' as the umbrella name for small/passenger cars; XView/FAIR1M use 'small car' / 'passenger car' / 'passenger vehicle' for the same physical objects. Treating them as valid negatives forces the model to discriminate alias-pairs, hurting recall on every car-rich image. Audit confirms no source labels 'car' AND any blocked subtype simultaneously, so no exemption needed."
+    },
+    {
+      "class": "truck",
+      "blocks": [
+        "cargo truck",
+        "dump truck",
+        "truck with box",
+        "truck with flatbed",
+        "truck with liquid",
+        "utility truck"
+      ],
+      "exclude_sources": ["XView"],
+      "reason": "'truck' is the protocol-level umbrella in DIOR/NWPU/HRSC/SIMD; cargo_truck/dump_truck/truck_with_box/... are XView/FAIR1M specialised trucks. A truck image from a coarse-protocol source could be any of these specialised types - block. XView labels ALL these classes simultaneously in its own protocol (truck = 'generic non-specialised truck', cargo_truck = cargo, etc., mutually exclusive). Auto-exempt would handle XView already; listed here for review visibility."
+    },
+    {
+      "class": "tractor",
+      "blocks": [
+        "truck tractor"
+      ],
+      "exclude_sources": ["FAIR1M"],
+      "reason": "'tractor' is genuinely ambiguous: agricultural farm tractor OR semi-truck tractor cab. 'truck tractor' is unambiguously the semi-truck variant. We block ONLY the strict alias 'tractor <-> truck tractor', not 'tractor <-> agricultural classes' (none exist in 153-class anyway). FAIR1M labels both 'tractor' and 'truck tractor' simultaneously and treats them as protocol-distinct classes; auto-exempt would handle FAIR1M, listed here for review visibility."
+    }
+  ],
+  "_design_notes": {
+    "why_not_block_airplane_helicopter": "Although same family (aircraft), they are visually and structurally distinct (fixed-wing vs rotorcraft). Treating them as siblings (mutually-exclusive negatives) is semantically correct. The hard-neg DICTIONARY v2 already avoids placing them as forced hard pairs; global pool may still sample them as random negatives, which is fine.",
+    "why_not_block_sports_field_internals": "baseball/stadium/soccer/golf/track are semantically distinct sibling sports fields. They are valid mutually-exclusive negatives. Empirical evidence at Ep10 shows v1 dictionary's forced hard pairing (e.g. airport-stadium-storage_tank) hurt them; v2 dictionary has already removed such pairings. We rely on the dictionary curation, NOT on a tree-level block.",
+    "future_candidates": [
+      "ship <-> maritime vessel (already handled: maritime vessel is child of ship in hierarchy)",
+      "boat <-> motorboat/sailboat/yacht (currently siblings; potential alias if a yacht image is labelled 'boat' in DIOR vs 'yacht' in HRSC). NOT added in v2 to keep things conservative."
+    ]
+  }
+}

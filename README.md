@@ -29,10 +29,12 @@
 ---
 
 ## 🔥 News
+
+- **[2026.12.18]** [Training and evaluation code](REPRODUCTION.md) is available. [Baidu Netdisk source mirror](https://pan.baidu.com/s/1JPMljtqs2pA2Ohmd_zfT4A?pwd=op27) (code `op27`).
 - **[2026.12]** 🎉 **Hi-OPD** has been accepted to **AAAI 2027** (Main Technical Track)!
 - **[2026.12.18]** [Text and visual checkpoints](#model-checkpoints) are available for Stage 1, Stage 2, and ConvVPE, along with the class embeddings and visual support features.
 - **[2026.12.18]** [Download RS153-HierOPD](https://pan.baidu.com/s/16S8VPlTJSwRB8oaI5L6YNA?pwd=rs53) (Baidu Netdisk, code `rs53`). The release includes the images and annotations used for the main results, the four Track C datasets, benchmark metadata, and preparation scripts. [Download instructions](#dataset-download)
-- **[2026.12]** 📄 Camera-ready paper and [arXiv preprint](https://arxiv.org/abs/2609.25584) ([PDF](https://arxiv.org/pdf/2609.25584)) are now available! Training and evaluation code will be released soon.
+- **[2026.12]** 📄 Camera-ready paper and [arXiv preprint](https://arxiv.org/abs/2609.25584) ([PDF](https://arxiv.org/pdf/2609.25584)) are now available!
 
 ---
 
@@ -167,27 +169,27 @@ Download `dataset_protocol/` and `hierarchy/` from the same link for the benchma
 ## 🗓️ Release Roadmap
 
 - [x] Paper & [arXiv preprint (2609.25584)](https://arxiv.org/abs/2609.25584)
-- [ ] Training and evaluation codebase (`Hi-OPD` text path & `ConvVPE` visual branch)
+- [x] Training and evaluation codebase (`Hi-OPD` text path & `ConvVPE` visual branch)
 - [x] [RS153-HierOPD images and annotations](#dataset-download), taxonomy, 246 source-label mappings, Risk sets, and COCO merge/validation scripts
 - [x] [Main checkpoints](#model-checkpoints) (Stage-2 text and ConvVPE visual)
 - [x] [Stage-1 text checkpoint](#model-checkpoints) (epoch 25 of 36)
 
 ---
 
-## 🚀 Training and Evaluation Setup *(Coming Soon)*
+## 🚀 Training and Evaluation Setup
 
 ```bash
 # 1. Clone the repository
 git clone https://github.com/Leim-0503/Hi-OPD.git
 cd Hi-OPD
 
-# 2. Environment setup (PyTorch 2.5.1, CUDA 12.4, MMDetection 3.3.0)
-conda create -n hiopd python=3.10 -y
-conda activate hiopd
-pip install -r requirements.txt
+# 2. Install PyTorch and the compiled MMCV ops as described in REPRODUCTION.md.
+# 3. Place the extracted data and checkpoints in the documented paths.
+bash scripts/evaluate.sh text TrackA/DIOR
+bash scripts/evaluate.sh visual TrackA/DIOR
 ```
 
-Training and evaluation instructions (Track A / Track B / Track C / CAR50) will be updated upon code release.
+See the [reproduction guide](REPRODUCTION.md) for installation, training, all three evaluation tracks, and CAR50. The guide explains how five-shot evaluation scores the cached supports and how ConvVPE uses its gate during training.
 
 ---
 

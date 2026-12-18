@@ -1,0 +1,128 @@
+{
+  "airport": [
+    "harbor",
+    "trainstation",
+    "dam",
+    "bridge",
+    "roundabout"
+  ],
+  "harbor": [
+    "airport",
+    "storage tank",
+    "bridge",
+    "dam"
+  ],
+  "storage tank": [
+    "chimney",
+    "shipping container",
+    "container crane",
+    "dam"
+  ],
+  "building": [
+    "storage tank",
+    "shipping container"
+  ],
+  "chimney": [
+    "storage tank",
+    "windmill",
+    "dam"
+  ],
+  "dam": [
+    "bridge",
+    "harbor",
+    "airport"
+  ],
+  "trainstation": [
+    "airport",
+    "harbor",
+    "bridge"
+  ],
+  "expressway service area": [
+    "expressway toll station",
+    "overpass"
+  ],
+  "expressway toll station": [
+    "expressway service area",
+    "overpass",
+    "roundabout"
+  ],
+  "container crane": [
+    "harbor",
+    "storage tank",
+    "shipping container",
+    "bridge"
+  ],
+  "helipad": [
+    "roundabout",
+    "airport"
+  ],
+  "baseball field": [
+    "basketball court",
+    "tennis court",
+    "ground track field",
+    "soccer ball field"
+  ],
+  "basketball court": [
+    "tennis court",
+    "baseball field",
+    "ground track field"
+  ],
+  "tennis court": [
+    "basketball court",
+    "baseball field",
+    "swimming pool"
+  ],
+  "ground track field": [
+    "baseball field",
+    "soccer ball field",
+    "basketball court"
+  ],
+  "swimming pool": [
+    "tennis court",
+    "basketball court"
+  ],
+  "golffield": [
+    "ground track field"
+  ],
+  "stadium": [
+    "ground track field"
+  ],
+  "soccer ball field": [
+    "baseball field",
+    "ground track field"
+  ],
+  "bridge": [
+    "overpass",
+    "dam",
+    "harbor"
+  ],
+  "overpass": [
+    "bridge",
+    "expressway service area",
+    "expressway toll station",
+    "roundabout"
+  ],
+  "roundabout": [
+    "overpass",
+    "bridge"
+  ],
+  "helicopter": [
+    "airplane",
+    "helipad"
+  ],
+  "airplane": [
+    "helicopter",
+    "helipad"
+  ],
+  "ship": [
+    "harbor",
+    "bridge"
+  ],
+  "windmill": [
+    "chimney"
+  ],
+  "shipping container": [
+    "storage tank",
+    "container crane"
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "global_negative_exclude_names": [
+    "building"
+  ],
+  "source_negative_exclude_names": {
+    "WHU_Buildings": [
+      "vehicle",
+      "small-vehicle",
+      "large-vehicle",
+      "bridge",
+      "airplane",
+      "Tower",
+      "baseball_field",
+      "tennis_court"
+    ],
+    "GLH_Bridge": [
+      "vehicle",
+      "small-vehicle",
+      "large-vehicle",
+      "shipping_container",
+      "swimming_pool",
+      "roundabout"
+    ],
+    "LEVIR": [
+      "vehicle",
+      "small-vehicle",
+      "large-vehicle",
+      "building"
+    ]
+  },
+  "notes": [
+    "Clean-data Risk(s) ablation policy for source-aware negative-pool exclusion.",
+    "This does not add labels or change positives; it only prevents likely unlabeled partial-source classes from being sampled as negatives.",
+    "The paired no-risk config removes these fields while keeping clean data, V6a soft parent labels, and S4a parent prompt injection unchanged."
+  ]
+}

@@ -1,0 +1,831 @@
+{
+  "version": "v3_2level",
+  "description": "DIOR/DOTA-safe two-level strict hierarchy for the 153-class merged remote-sensing taxonomy. Every node explicitly stores {family, parent, grandparent}; parent is the direct hypernym and grandparent is parent(parent), or null when absent. The design prioritizes stable Track-A evaluation on DIOR/DOTA: coarse classes used by those sources stay roots, DOTA's small/large vehicle -> vehicle relation is preserved, and non-main facility/construction relations are kept conservative. Alias-like labels are roots unless the relation is useful as a strict visual abstraction.",
+  "max_ancestor_depth": 2,
+  "families": [
+    "aircraft",
+    "ship",
+    "vehicle",
+    "facility",
+    "sports_field",
+    "bridge",
+    "construction",
+    "helipad",
+    "roundabout"
+  ],
+  "nodes": {
+    "airplane": {
+      "family": "aircraft",
+      "parent": null,
+      "grandparent": null,
+      "_": "fixed-wing root"
+    },
+    "helicopter": {
+      "family": "aircraft",
+      "parent": null,
+      "grandparent": null,
+      "_": "rotorcraft root, parallel to airplane"
+    },
+    "airliner": {
+      "family": "aircraft",
+      "parent": "airplane",
+      "grandparent": null,
+      "_": "civil passenger aircraft; kept as an atomic subtype, not an intermediate parent"
+    },
+    "a220": {
+      "family": "aircraft",
+      "parent": "airplane",
+      "grandparent": null
+    },
+    "a321": {
+      "family": "aircraft",
+      "parent": "airplane",
+      "grandparent": null
+    },
+    "a330": {
+      "family": "aircraft",
+      "parent": "airplane",
+      "grandparent": null
+    },
+    "a350": {
+      "family": "aircraft",
+      "parent": "airplane",
+      "grandparent": null
+    },
+    "arj21": {
+      "family": "aircraft",
+      "parent": "airplane",
+      "grandparent": null
+    },
+    "boeing737": {
+      "family": "aircraft",
+      "parent": "airplane",
+      "grandparent": null
+    },
+    "boeing747": {
+      "family": "aircraft",
+      "parent": "airplane",
+      "grandparent": null
+    },
+    "boeing777": {
+      "family": "aircraft",
+      "parent": "airplane",
+      "grandparent": null
+    },
+    "boeing787": {
+      "family": "aircraft",
+      "parent": "airplane",
+      "grandparent": null
+    },
+    "c919": {
+      "family": "aircraft",
+      "parent": "airplane",
+      "grandparent": null
+    },
+    "fighter": {
+      "family": "aircraft",
+      "parent": "airplane",
+      "grandparent": null
+    },
+    "propeller": {
+      "family": "aircraft",
+      "parent": "airplane",
+      "grandparent": null
+    },
+    "trainer": {
+      "family": "aircraft",
+      "parent": "airplane",
+      "grandparent": null
+    },
+    "chartered": {
+      "family": "aircraft",
+      "parent": "airplane",
+      "grandparent": null
+    },
+    "cargo plane": {
+      "family": "aircraft",
+      "parent": "airplane",
+      "grandparent": null
+    },
+    "fixed wing aircraft": {
+      "family": "aircraft",
+      "parent": null,
+      "grandparent": null,
+      "_": "alias-like protocol label for airplane; kept out of strict hierarchy"
+    },
+    "small aircraft": {
+      "family": "aircraft",
+      "parent": "airplane",
+      "grandparent": null
+    },
+    "ship": {
+      "family": "ship",
+      "parent": null,
+      "grandparent": null,
+      "_": "global watercraft root"
+    },
+    "maritime vessel": {
+      "family": "ship",
+      "parent": "ship",
+      "grandparent": null,
+      "_": "maritime vessel / seagoing vessel class under ship"
+    },
+    "warship": {
+      "family": "ship",
+      "parent": "ship",
+      "grandparent": null
+    },
+    "aircraft carrier": {
+      "family": "ship",
+      "parent": "warship",
+      "grandparent": "ship",
+      "_": "military ship subtype; flattened to warship -> ship for the two-level protocol"
+    },
+    "midway": {
+      "family": "ship",
+      "parent": "warship",
+      "grandparent": "ship",
+      "_": "military ship subclass; parent kept as warship rather than a dataset-specific intermediate class"
+    },
+    "nimitz": {
+      "family": "ship",
+      "parent": "warship",
+      "grandparent": "ship",
+      "_": "military ship subclass; parent kept as warship rather than a dataset-specific intermediate class"
+    },
+    "enterprise": {
+      "family": "ship",
+      "parent": "warship",
+      "grandparent": "ship",
+      "_": "military ship subclass; parent kept as warship rather than a dataset-specific intermediate class"
+    },
+    "ticonderoga": {
+      "family": "ship",
+      "parent": "warship",
+      "grandparent": "ship"
+    },
+    "destroyer": {
+      "family": "ship",
+      "parent": "warship",
+      "grandparent": "ship",
+      "_": "military ship subtype; flattened to warship -> ship for the two-level protocol"
+    },
+    "arleigh burke dd": {
+      "family": "ship",
+      "parent": "warship",
+      "grandparent": "ship",
+      "_": "military ship subclass; parent kept as warship rather than a dataset-specific intermediate class"
+    },
+    "asagiri dd": {
+      "family": "ship",
+      "parent": "warship",
+      "grandparent": "ship",
+      "_": "military ship subclass; parent kept as warship rather than a dataset-specific intermediate class"
+    },
+    "atago dd": {
+      "family": "ship",
+      "parent": "warship",
+      "grandparent": "ship",
+      "_": "military ship subclass; parent kept as warship rather than a dataset-specific intermediate class"
+    },
+    "hatsuyuki dd": {
+      "family": "ship",
+      "parent": "warship",
+      "grandparent": "ship",
+      "_": "military ship subclass; parent kept as warship rather than a dataset-specific intermediate class"
+    },
+    "hyuga dd": {
+      "family": "ship",
+      "parent": "warship",
+      "grandparent": "ship",
+      "_": "military ship subclass; parent kept as warship rather than a dataset-specific intermediate class"
+    },
+    "frigate": {
+      "family": "ship",
+      "parent": "warship",
+      "grandparent": "ship",
+      "_": "military ship subtype; flattened to warship -> ship for the two-level protocol"
+    },
+    "perry ff": {
+      "family": "ship",
+      "parent": "warship",
+      "grandparent": "ship",
+      "_": "military ship subclass; parent kept as warship rather than a dataset-specific intermediate class"
+    },
+    "landing": {
+      "family": "ship",
+      "parent": "warship",
+      "grandparent": "ship",
+      "_": "military ship subtype; flattened to warship -> ship for the two-level protocol"
+    },
+    "austin ll": {
+      "family": "ship",
+      "parent": "warship",
+      "grandparent": "ship",
+      "_": "military ship subclass; parent kept as warship rather than a dataset-specific intermediate class"
+    },
+    "lha ll": {
+      "family": "ship",
+      "parent": "warship",
+      "grandparent": "ship",
+      "_": "military ship subclass; parent kept as warship rather than a dataset-specific intermediate class"
+    },
+    "lsd 41 ll": {
+      "family": "ship",
+      "parent": "warship",
+      "grandparent": "ship",
+      "_": "military ship subclass; parent kept as warship rather than a dataset-specific intermediate class"
+    },
+    "osumi ll": {
+      "family": "ship",
+      "parent": "warship",
+      "grandparent": "ship",
+      "_": "military ship subclass; parent kept as warship rather than a dataset-specific intermediate class"
+    },
+    "wasp ll": {
+      "family": "ship",
+      "parent": "warship",
+      "grandparent": "ship",
+      "_": "military ship subclass; parent kept as warship rather than a dataset-specific intermediate class"
+    },
+    "yudao ll": {
+      "family": "ship",
+      "parent": "warship",
+      "grandparent": "ship",
+      "_": "military ship subclass; parent kept as warship rather than a dataset-specific intermediate class"
+    },
+    "yudeng ll": {
+      "family": "ship",
+      "parent": "warship",
+      "grandparent": "ship",
+      "_": "military ship subclass; parent kept as warship rather than a dataset-specific intermediate class"
+    },
+    "yuting ll": {
+      "family": "ship",
+      "parent": "warship",
+      "grandparent": "ship",
+      "_": "military ship subclass; parent kept as warship rather than a dataset-specific intermediate class"
+    },
+    "yuzhao ll": {
+      "family": "ship",
+      "parent": "warship",
+      "grandparent": "ship",
+      "_": "military ship subclass; parent kept as warship rather than a dataset-specific intermediate class"
+    },
+    "submarine": {
+      "family": "ship",
+      "parent": "warship",
+      "grandparent": "ship"
+    },
+    "hovercraft": {
+      "family": "ship",
+      "parent": "warship",
+      "grandparent": "ship"
+    },
+    "patrol": {
+      "family": "ship",
+      "parent": "warship",
+      "grandparent": "ship"
+    },
+    "auxiliary ships": {
+      "family": "ship",
+      "parent": "warship",
+      "grandparent": "ship",
+      "_": "military ship subtype; flattened to warship -> ship for the two-level protocol"
+    },
+    "aoe": {
+      "family": "ship",
+      "parent": "warship",
+      "grandparent": "ship",
+      "_": "military ship subclass; parent kept as warship rather than a dataset-specific intermediate class"
+    },
+    "masyuu as": {
+      "family": "ship",
+      "parent": "warship",
+      "grandparent": "ship",
+      "_": "military ship subclass; parent kept as warship rather than a dataset-specific intermediate class"
+    },
+    "sanantonio as": {
+      "family": "ship",
+      "parent": "warship",
+      "grandparent": "ship",
+      "_": "military ship subclass; parent kept as warship rather than a dataset-specific intermediate class"
+    },
+    "epf": {
+      "family": "ship",
+      "parent": "warship",
+      "grandparent": "ship"
+    },
+    "commander": {
+      "family": "ship",
+      "parent": "warship",
+      "grandparent": "ship"
+    },
+    "test ship": {
+      "family": "ship",
+      "parent": "warship",
+      "grandparent": "ship"
+    },
+    "training ship": {
+      "family": "ship",
+      "parent": "warship",
+      "grandparent": "ship"
+    },
+    "medical ship": {
+      "family": "ship",
+      "parent": "warship",
+      "grandparent": "ship"
+    },
+    "merchant": {
+      "family": "ship",
+      "parent": "ship",
+      "grandparent": null
+    },
+    "cargo": {
+      "family": "ship",
+      "parent": "ship",
+      "grandparent": null,
+      "_": "flattened from merchant to keep cargo subclasses under ship within two levels"
+    },
+    "dry cargo ship": {
+      "family": "ship",
+      "parent": "cargo",
+      "grandparent": "ship"
+    },
+    "liquid cargo ship": {
+      "family": "ship",
+      "parent": "cargo",
+      "grandparent": "ship",
+      "_": "liquid cargo subtype under cargo; not used as an intermediate parent"
+    },
+    "oil tanker": {
+      "family": "ship",
+      "parent": "cargo",
+      "grandparent": "ship"
+    },
+    "container ship": {
+      "family": "ship",
+      "parent": "cargo",
+      "grandparent": "ship"
+    },
+    "car carrier": {
+      "family": "ship",
+      "parent": "cargo",
+      "grandparent": "ship"
+    },
+    "barge": {
+      "family": "ship",
+      "parent": "cargo",
+      "grandparent": "ship"
+    },
+    "roro": {
+      "family": "ship",
+      "parent": "cargo",
+      "grandparent": "ship"
+    },
+    "passenger ship": {
+      "family": "ship",
+      "parent": "ship",
+      "grandparent": null
+    },
+    "cruise ship": {
+      "family": "ship",
+      "parent": "passenger ship",
+      "grandparent": "ship"
+    },
+    "ferry": {
+      "family": "ship",
+      "parent": "passenger ship",
+      "grandparent": "ship"
+    },
+    "yacht": {
+      "family": "ship",
+      "parent": "ship",
+      "grandparent": null
+    },
+    "sailboat": {
+      "family": "ship",
+      "parent": "ship",
+      "grandparent": null
+    },
+    "motorboat": {
+      "family": "ship",
+      "parent": "ship",
+      "grandparent": null
+    },
+    "boat": {
+      "family": "ship",
+      "parent": "ship",
+      "grandparent": null
+    },
+    "fishing vessel": {
+      "family": "ship",
+      "parent": "ship",
+      "grandparent": null
+    },
+    "tugboat": {
+      "family": "ship",
+      "parent": "ship",
+      "grandparent": null
+    },
+    "engineering ship": {
+      "family": "ship",
+      "parent": "ship",
+      "grandparent": null
+    },
+    "vehicle": {
+      "family": "vehicle",
+      "parent": null,
+      "grandparent": null
+    },
+    "small vehicle": {
+      "family": "vehicle",
+      "parent": "vehicle",
+      "grandparent": null
+    },
+    "small car": {
+      "family": "vehicle",
+      "parent": "small vehicle",
+      "grandparent": "vehicle"
+    },
+    "van": {
+      "family": "vehicle",
+      "parent": "small vehicle",
+      "grandparent": "vehicle"
+    },
+    "pickup truck": {
+      "family": "vehicle",
+      "parent": "small vehicle",
+      "grandparent": "vehicle"
+    },
+    "passenger car": {
+      "family": "vehicle",
+      "parent": "small vehicle",
+      "grandparent": "vehicle"
+    },
+    "passenger vehicle": {
+      "family": "vehicle",
+      "parent": "small vehicle",
+      "grandparent": "vehicle"
+    },
+    "large vehicle": {
+      "family": "vehicle",
+      "parent": "vehicle",
+      "grandparent": null
+    },
+    "bus": {
+      "family": "vehicle",
+      "parent": "large vehicle",
+      "grandparent": "vehicle"
+    },
+    "cargo truck": {
+      "family": "vehicle",
+      "parent": "large vehicle",
+      "grandparent": "vehicle"
+    },
+    "dump truck": {
+      "family": "vehicle",
+      "parent": "large vehicle",
+      "grandparent": "vehicle"
+    },
+    "trailer": {
+      "family": "vehicle",
+      "parent": "large vehicle",
+      "grandparent": "vehicle"
+    },
+    "truck tractor": {
+      "family": "vehicle",
+      "parent": "large vehicle",
+      "grandparent": "vehicle"
+    },
+    "longvehicle": {
+      "family": "vehicle",
+      "parent": "large vehicle",
+      "grandparent": "vehicle"
+    },
+    "pushbacktruck": {
+      "family": "vehicle",
+      "parent": "large vehicle",
+      "grandparent": "vehicle"
+    },
+    "stairtruck": {
+      "family": "vehicle",
+      "parent": "large vehicle",
+      "grandparent": "vehicle"
+    },
+    "cement mixer": {
+      "family": "vehicle",
+      "parent": "large vehicle",
+      "grandparent": "vehicle"
+    },
+    "crane truck": {
+      "family": "vehicle",
+      "parent": "large vehicle",
+      "grandparent": "vehicle"
+    },
+    "haul truck": {
+      "family": "vehicle",
+      "parent": "large vehicle",
+      "grandparent": "vehicle"
+    },
+    "reach stacker": {
+      "family": "vehicle",
+      "parent": "large vehicle",
+      "grandparent": "vehicle"
+    },
+    "straddle carrier": {
+      "family": "vehicle",
+      "parent": "large vehicle",
+      "grandparent": "vehicle"
+    },
+    "truck with box": {
+      "family": "vehicle",
+      "parent": "large vehicle",
+      "grandparent": "vehicle"
+    },
+    "truck with flatbed": {
+      "family": "vehicle",
+      "parent": "large vehicle",
+      "grandparent": "vehicle"
+    },
+    "truck with liquid": {
+      "family": "vehicle",
+      "parent": "large vehicle",
+      "grandparent": "vehicle"
+    },
+    "utility truck": {
+      "family": "vehicle",
+      "parent": "large vehicle",
+      "grandparent": "vehicle"
+    },
+    "railway vehicle": {
+      "family": "vehicle",
+      "parent": "vehicle",
+      "grandparent": null
+    },
+    "locomotive": {
+      "family": "vehicle",
+      "parent": "railway vehicle",
+      "grandparent": "vehicle"
+    },
+    "flat car": {
+      "family": "vehicle",
+      "parent": "railway vehicle",
+      "grandparent": "vehicle"
+    },
+    "cargo car": {
+      "family": "vehicle",
+      "parent": "railway vehicle",
+      "grandparent": "vehicle"
+    },
+    "tank car": {
+      "family": "vehicle",
+      "parent": "railway vehicle",
+      "grandparent": "vehicle"
+    },
+    "car": {
+      "family": "vehicle",
+      "parent": "vehicle",
+      "grandparent": null,
+      "_": "ambiguous coarse label; direct child only"
+    },
+    "truck": {
+      "family": "vehicle",
+      "parent": "vehicle",
+      "grandparent": null,
+      "_": "ambiguous coarse label; direct child only"
+    },
+    "tractor": {
+      "family": "vehicle",
+      "parent": "vehicle",
+      "grandparent": null,
+      "_": "ambiguous coarse label; direct child only"
+    },
+    "front loader or bulldozer": {
+      "family": "vehicle",
+      "parent": "vehicle",
+      "grandparent": null,
+      "_": "kept under vehicle to avoid cross-family parentage"
+    },
+    "ground grader": {
+      "family": "vehicle",
+      "parent": "vehicle",
+      "grandparent": null
+    },
+    "scraper or tractor": {
+      "family": "vehicle",
+      "parent": "vehicle",
+      "grandparent": null,
+      "_": "kept under vehicle to avoid cross-family parentage"
+    },
+    "airport": {
+      "family": "facility",
+      "parent": null,
+      "grandparent": null
+    },
+    "harbor": {
+      "family": "facility",
+      "parent": null,
+      "grandparent": null
+    },
+    "storage tank": {
+      "family": "facility",
+      "parent": null,
+      "grandparent": null
+    },
+    "expressway service area": {
+      "family": "facility",
+      "parent": null,
+      "grandparent": null
+    },
+    "expressway toll station": {
+      "family": "facility",
+      "parent": null,
+      "grandparent": null
+    },
+    "chimney": {
+      "family": "facility",
+      "parent": null,
+      "grandparent": null
+    },
+    "dam": {
+      "family": "facility",
+      "parent": null,
+      "grandparent": null
+    },
+    "trainstation": {
+      "family": "facility",
+      "parent": null,
+      "grandparent": null
+    },
+    "windmill": {
+      "family": "facility",
+      "parent": null,
+      "grandparent": null
+    },
+    "intersection": {
+      "family": "facility",
+      "parent": null,
+      "grandparent": null
+    },
+    "aircraft hangar": {
+      "family": "facility",
+      "parent": null,
+      "grandparent": null,
+      "_": "kept root for DIOR/DOTA-safe conservative facility handling"
+    },
+    "construction site": {
+      "family": "facility",
+      "parent": null,
+      "grandparent": null
+    },
+    "damaged building": {
+      "family": "facility",
+      "parent": "building",
+      "grandparent": null
+    },
+    "facility": {
+      "family": "facility",
+      "parent": null,
+      "grandparent": null
+    },
+    "hut or tent": {
+      "family": "facility",
+      "parent": null,
+      "grandparent": null,
+      "_": "hut/tent is not always a strict building subclass"
+    },
+    "pylon": {
+      "family": "facility",
+      "parent": null,
+      "grandparent": null
+    },
+    "shed": {
+      "family": "facility",
+      "parent": null,
+      "grandparent": null,
+      "_": "small structure but protocol-dependent; kept root"
+    },
+    "shipping container": {
+      "family": "facility",
+      "parent": null,
+      "grandparent": null
+    },
+    "shipping container lot": {
+      "family": "facility",
+      "parent": null,
+      "grandparent": null,
+      "_": "lot of containers, not a strict hypernym of a single container"
+    },
+    "tower": {
+      "family": "facility",
+      "parent": null,
+      "grandparent": null
+    },
+    "dock": {
+      "family": "facility",
+      "parent": null,
+      "grandparent": null
+    },
+    "vehicle lot": {
+      "family": "facility",
+      "parent": null,
+      "grandparent": null,
+      "_": "parking-lot facility, not a vehicle subclass"
+    },
+    "building": {
+      "family": "facility",
+      "parent": null,
+      "grandparent": null
+    },
+    "baseball field": {
+      "family": "sports_field",
+      "parent": null,
+      "grandparent": null
+    },
+    "basketball court": {
+      "family": "sports_field",
+      "parent": null,
+      "grandparent": null
+    },
+    "tennis court": {
+      "family": "sports_field",
+      "parent": null,
+      "grandparent": null
+    },
+    "ground track field": {
+      "family": "sports_field",
+      "parent": null,
+      "grandparent": null
+    },
+    "swimming pool": {
+      "family": "sports_field",
+      "parent": null,
+      "grandparent": null
+    },
+    "golffield": {
+      "family": "sports_field",
+      "parent": null,
+      "grandparent": null
+    },
+    "stadium": {
+      "family": "sports_field",
+      "parent": null,
+      "grandparent": null
+    },
+    "soccer ball field": {
+      "family": "sports_field",
+      "parent": null,
+      "grandparent": null
+    },
+    "bridge": {
+      "family": "bridge",
+      "parent": null,
+      "grandparent": null
+    },
+    "overpass": {
+      "family": "bridge",
+      "parent": "bridge",
+      "grandparent": null,
+      "_": "DIOR labels both bridge and overpass, so training/eval users should keep source-local auto-exempt/disjoint handling enabled"
+    },
+    "container crane": {
+      "family": "construction",
+      "parent": null,
+      "grandparent": null
+    },
+    "excavator": {
+      "family": "construction",
+      "parent": null,
+      "grandparent": null,
+      "_": "construction family kept flat; not a DIOR/DOTA hierarchy target"
+    },
+    "engineering vehicle": {
+      "family": "construction",
+      "parent": null,
+      "grandparent": null
+    },
+    "mobile crane": {
+      "family": "construction",
+      "parent": null,
+      "grandparent": null,
+      "_": "construction family kept flat; not a DIOR/DOTA hierarchy target"
+    },
+    "tower crane": {
+      "family": "construction",
+      "parent": null,
+      "grandparent": null,
+      "_": "fixed crane, not forced under engineering vehicle"
+    },
+    "helipad": {
+      "family": "helipad",
+      "parent": null,
+      "grandparent": null
+    },
+    "roundabout": {
+      "family": "roundabout",
+      "parent": null,
+      "grandparent": null
+    }
+  }
+}
