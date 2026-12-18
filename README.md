@@ -30,7 +30,7 @@
 
 ## 🔥 News
 - **[2026.12]** 🎉 **Hi-OPD** has been accepted to **AAAI 2027** (Main Technical Track)!
-- **[2026.12.18]** [Download RS153-HierOPD](https://pan.baidu.com/s/16S8VPlTJSwRB8oaI5L6YNA?pwd=rs53) (Baidu Netdisk, code `rs53`). The release includes the images and annotations used for the main results, benchmark metadata, and preparation scripts. [Download instructions](#dataset-download)
+- **[2026.12.18]** [Download RS153-HierOPD](https://pan.baidu.com/s/16S8VPlTJSwRB8oaI5L6YNA?pwd=rs53) (Baidu Netdisk, code `rs53`). The release includes the images and annotations used for the main results, the four Track C datasets, benchmark metadata, and preparation scripts. [Download instructions](#dataset-download)
 - **[2026.12]** 📄 Camera-ready paper and [arXiv preprint](https://arxiv.org/abs/2609.25584) ([PDF](https://arxiv.org/pdf/2609.25584)) are now available! Training and evaluation code and pretrained checkpoints will be released soon.
 
 ---
@@ -124,7 +124,7 @@ To address this issue, we introduce:
 
 ### Dataset download
 
-**[Baidu Netdisk / 百度网盘](https://pan.baidu.com/s/16S8VPlTJSwRB8oaI5L6YNA?pwd=rs53)** · Extraction code / 提取码 **`rs53`** · 8 archive parts (140.2 GiB total)
+**[Baidu Netdisk / 百度网盘](https://pan.baidu.com/s/16S8VPlTJSwRB8oaI5L6YNA?pwd=rs53)** · Extraction code / 提取码 **`rs53`** · Main dataset: 8 parts (140.2 GiB) · Track C: 4 archives (7.10 GiB)
 
 For the main results, use the original annotations (`clean_20260529`). Download all eight parts (`part-00` through `part-07`) and the three text files in the shared folder. Keep their filenames unchanged. Follow `README_RESTORE.txt` or run the following from that folder on Linux with Zstandard installed:
 
@@ -133,7 +133,7 @@ sha256sum -c SHA256SUMS.txt &&
   cat RS153-HierOPD_headline_clean_original_annotations_20260718.tar.zst.part-0[0-7] | zstd -dc | tar -xf -
 ```
 
-Download these two folders separately from the same link:
+Download `dataset_protocol/` and `hierarchy/` from the same link for the benchmark files.
 
 | Folder | Contents |
 | --- | --- |
@@ -143,7 +143,7 @@ Download these two folders separately from the same link:
 | `dataset_protocol/scripts/` | Dataset preparation, merging, and validation scripts |
 | `hierarchy/` | Hierarchy, alias conflicts, hard negatives, and source metadata used in training |
 
-**Track C** uses four separate held-out datasets (HRRSD, RSOD, UCAS-AOD, and VEDAI). The download includes the protocol and support-bank definitions only for this track. Obtain the four datasets from their respective providers.
+**Track C (7.10 GiB).** Download `track_c_heldout/` from the same link. It contains four independent archives for HRRSD, RSOD, UCAS-AOD, and VEDAI. Run `sha256sum -c SHA256SUMS.txt` inside that folder and extract each archive separately. Keep these datasets out of training. See `dataset_protocol/evaluation/track_c_protocol.json` and `dataset_protocol/splits/trackc_support_banks.json`.
 
 **Data licenses.** The source datasets retain their original licenses. See `dataset_protocol/licenses/source_licenses.csv` and check each provider’s terms before reuse.
 
